@@ -1,0 +1,47 @@
+{
+  "name": "homebridge-afvalwijzer",
+  "displayName": "Afvalwijzer",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Homebridge plugin that adds HomeKit MotionSensors per Dutch waste fraction via mijnafvalwijzer.nl.",
+  "author": "Wichard Riezebos",
+  "license": "MIT",
+  "homepage": "https://github.com/WichardRiezebos/homebridge-afvalwijzer#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WichardRiezebos/homebridge-afvalwijzer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WichardRiezebos/homebridge-afvalwijzer/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "afvalwijzer",
+    "afval",
+    "garbage",
+    "netherlands",
+    "waste",
+    "homekit"
+  ],
+  "main": "dist/index.js",
+  "engines": {
+    "node": "^22.10.0 || ^24.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "lint": "eslint . --max-warnings=0",
+    "prepublishOnly": "npm run lint && npm run build",
+    "watch": "npm run build && npm link && nodemon"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.0.0",
+    "homebridge": "^2.0.0",
+    "nodemon": "^3.1.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

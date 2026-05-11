@@ -1,0 +1,65 @@
+{
+  "pluginAlias": "Afvalwijzer",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Afvalwijzer",
+        "required": true
+      },
+      "postalCode": {
+        "title": "Postal Code (postcode)",
+        "type": "string",
+        "placeholder": "1234AB",
+        "pattern": "^\\d{4}\\s?[A-Za-z]{2}$",
+        "required": true,
+        "description": "Your Dutch postal code, e.g. 1234AB or 1234 AB."
+      },
+      "houseNumber": {
+        "title": "House Number (huisnummer)",
+        "type": "integer",
+        "minimum": 1,
+        "required": true,
+        "description": "The numeric part of your house number."
+      },
+      "suffix": {
+        "title": "House Number Suffix / Addition (toevoeging)",
+        "type": "string",
+        "placeholder": "A",
+        "description": "Optional suffix such as A, B, bis, I, etc. Leave empty if not applicable."
+      },
+      "pollIntervalHours": {
+        "title": "Poll Interval (hours)",
+        "type": "integer",
+        "default": 4,
+        "minimum": 1,
+        "maximum": 24,
+        "description": "How often the plugin refreshes collection data from mijnafvalwijzer.nl."
+      },
+      "triggerOffsetDays": {
+        "title": "Trigger Offset (days before collection)",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 7,
+        "description": "Set to 0 to trigger MotionDetected on the collection day itself. Set to 1 to trigger the day before (useful for evening reminders)."
+      }
+    }
+  },
+  "form": [
+    {
+      "type": "fieldset",
+      "title": "Address",
+      "items": ["postalCode", "houseNumber", "suffix"]
+    },
+    {
+      "type": "fieldset",
+      "title": "Behaviour",
+      "items": ["pollIntervalHours", "triggerOffsetDays"]
+    }
+  ]
+}
